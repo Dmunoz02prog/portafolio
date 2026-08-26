@@ -1,7 +1,22 @@
-<div class="ambient-bg" aria-hidden="true"></div>
-
 <nav class="navbar">
   <a class="navbar__brand" href="#inicio">DM<span>.</span></a>
+
+  <div class="navbar__controls">
+    <div class="lang-toggle" role="group" aria-label="Selector de idioma / Language selector">
+      <button type="button" class="lang-toggle__btn" [class.is-active]="lang() === 'es'" (click)="setLang('es')">ES</button>
+      <button type="button" class="lang-toggle__btn" [class.is-active]="lang() === 'en'" (click)="setLang('en')">EN</button>
+    </div>
+
+    <button
+      type="button"
+      class="theme-toggle"
+      (click)="toggleTheme()"
+      [attr.aria-label]="theme() === 'dark' ? t().nav.toLight : t().nav.toDark"
+      [attr.title]="theme() === 'dark' ? t().nav.toLight : t().nav.toDark"
+    >
+      {{ theme() === 'dark' ? '☀️' : '🌙' }}
+    </button>
+  </div>
 
   <input type="checkbox" id="nav-toggle" class="nav-toggle" />
   <label for="nav-toggle" class="nav-toggle__label" aria-label="Abrir menú">
@@ -9,13 +24,13 @@
   </label>
 
   <ul class="navbar__links">
-    <li><a href="#inicio">Inicio</a></li>
-    <li><a href="#sobre-mi">Sobre mí</a></li>
-    <li><a href="#tecnologias">Tecnologías</a></li>
-    <li><a href="#experiencia">Experiencia</a></li>
-    <li><a href="#planifica-ia">Planifica IA</a></li>
-    <li><a href="#contacto" class="navbar__cta">Contacto</a></li>
-    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#inicio">{{ t().nav.inicio }}</a></li>
+    <li><a href="#sobre-mi">{{ t().nav.sobreMi }}</a></li>
+    <li><a href="#tecnologias">{{ t().nav.tecnologias }}</a></li>
+    <li><a href="#experiencia">{{ t().nav.experiencia }}</a></li>
+    <li><a href="#planifica-ia">{{ t().nav.planificaIa }}</a></li>
+    <li><a href="#contacto" class="navbar__cta">{{ t().nav.contacto }}</a></li>
+    <li><a href="#proyectos">{{ t().nav.proyectos }}</a></li>
   </ul>
 </nav>
 
@@ -29,47 +44,34 @@
 
   <p class="hero__prompt"><span class="hero__prompt-sign">$</span> whoami<span class="hero__cursor">▍</span></p>
   <h1 class="hero__name">Diego Muñoz González</h1>
-  <p class="hero__role">Ingeniero en Informática</p>
-  <p class="hero__tagline">Desarrollador Full Stack</p>
+  <p class="hero__role">{{ t().hero.role }}</p>
+  <p class="hero__tagline">{{ t().hero.tagline }}</p>
 
-  <p class="hero__about">
-    Desarrollo Full Stack, análisis de datos y control de gestión orientados a optimizar
-    procesos mediante soluciones tecnológicas.
-  </p>
+  <p class="hero__about">{{ t().hero.about }}</p>
 
   <div class="hero__actions">
-    <a href="#contacto" class="btn btn--primary">Contactar</a>
-    <a href="/assets/cv-diego-munoz.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">Ver CV</a>
-    <a href="#experiencia" class="btn btn--ghost">Ver experiencia</a>
+    <a href="#contacto" class="btn btn--primary">{{ t().hero.ctaContact }}</a>
+    <a href="/assets/cv-diego-munoz.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">{{ t().hero.ctaCv }}</a>
+    <a href="#experiencia" class="btn btn--ghost">{{ t().hero.ctaExperience }}</a>
   </div>
 
-  <p class="hero__status"><span class="hero__status-dot"></span>Disponible para nuevos desafíos</p>
+  <p class="hero__status"><span class="hero__status-dot"></span>{{ t().hero.status }}</p>
 </header>
 
 <section id="sobre-mi" class="about reveal">
-  <p class="section__eyebrow">// sobre-mi</p>
-  <h2 class="section__title">$ cat sobre-mi.md</h2>
-  <p class="about__text">
-    Ingeniero Informático con experiencia en desarrollo Full Stack, análisis de datos y control
-    de gestión, orientado a la optimización de procesos mediante soluciones tecnológicas. He
-    participado en el desarrollo de aplicaciones web, la elaboración y análisis de reportes
-    operacionales y la gestión de información para apoyar la toma de decisiones. Además, he
-    desarrollado habilidades en el diseño de prompts para aprovechar herramientas de
-    inteligencia artificial e integrarlas en soluciones innovadoras.
-  </p>
-  <p class="about__text">
-    Formado en INACAP: Analista Programador (Osorno, 2020–2022) e Ingeniería en Informática
-    (Valparaíso, 2022–2024).
-  </p>
+  <p class="section__eyebrow">{{ t().about.eyebrow }}</p>
+  <h2 class="section__title">{{ t().about.title }}</h2>
+  <p class="about__text">{{ t().about.text1 }}</p>
+  <p class="about__text">{{ t().about.text2 }}</p>
 </section>
 
 <section id="tecnologias" class="skills reveal">
-  <p class="section__eyebrow">// tecnologías</p>
-  <h2 class="section__title">$ stack --list</h2>
+  <p class="section__eyebrow">{{ t().skills.eyebrow }}</p>
+  <h2 class="section__title">{{ t().skills.title }}</h2>
 
   <div class="skills__grid">
     <div class="skills__group">
-      <h3>Lenguajes &amp; control de versiones</h3>
+      <h3>{{ t().skills.groupLang }}</h3>
       <ul class="tag-list">
         <li>Python</li>
         <li>JavaScript</li>
@@ -81,7 +83,7 @@
       </ul>
     </div>
     <div class="skills__group">
-      <h3>Ofimática &amp; análisis</h3>
+      <h3>{{ t().skills.groupOffice }}</h3>
       <ul class="tag-list">
         <li>Excel</li>
         <li>Power BI</li>
@@ -91,99 +93,48 @@
       </ul>
     </div>
     <div class="skills__group">
-      <h3>Habilidades blandas</h3>
+      <h3>{{ t().skills.groupSoft }}</h3>
       <ul class="tag-list">
-        <li>Comunicación asertiva</li>
-        <li>Resolución de problemas</li>
-        <li>Aprendizaje rápido</li>
-        <li>Trabajo en equipo</li>
-        <li>Disposición</li>
+        @for (skill of t().skills.soft; track skill) {
+          <li>{{ skill }}</li>
+        }
       </ul>
     </div>
   </div>
 </section>
 
 <section id="experiencia" class="experience reveal">
-  <p class="section__eyebrow">// experiencia</p>
-  <h2 class="section__title">$ git log --oneline --stat</h2>
+  <p class="section__eyebrow">{{ t().experience.eyebrow }}</p>
+  <h2 class="section__title">{{ t().experience.title }}</h2>
 
   <ol class="commit-log">
     <li class="commit">
       <div class="commit__meta">
         <span class="commit__hash">a1c9f02</span>
-        <span class="commit__date">abr 2026 — jun 2026</span>
+        <span class="commit__date">{{ t().experience.workmateDate }}</span>
       </div>
-      <h3 class="commit__title">Ingeniero de Gestión <span class="commit__company">@ Workmate</span></h3>
-      <p class="commit__desc">
-        Análisis y control de información laboral de empresas contratistas, elaboración de
-        reportes operacionales, seguimiento de dotaciones y gestión.
-      </p>
+      <h3 class="commit__title">{{ t().experience.workmateRole }} <span class="commit__company">{{ t().experience.workmateCompany }}</span></h3>
+      <p class="commit__desc">{{ t().experience.workmateDesc }}</p>
     </li>
     <li class="commit">
       <div class="commit__meta">
         <span class="commit__hash">7e3b881</span>
-        <span class="commit__date">feb 2024 — abr 2026</span>
+        <span class="commit__date">{{ t().experience.deepcodeDate }}</span>
       </div>
-      <h3 class="commit__title">Desarrollador Web <span class="commit__company">@ DeepCode</span></h3>
-      <p class="commit__desc">
-        Desarrollo de aplicaciones web con Angular (frontend) y Django (backend), incluyendo
-        modificaciones al modelo según requerimientos y uso de Git para control de versiones.
-      </p>
+      <h3 class="commit__title">{{ t().experience.deepcodeRole }} <span class="commit__company">{{ t().experience.deepcodeCompany }}</span></h3>
+      <p class="commit__desc">{{ t().experience.deepcodeDesc }}</p>
     </li>
   </ol>
 </section>
 
-<section id="planifica-ia" class="ai-planner reveal">
-  <p class="section__eyebrow">// planifica-tu-idea</p>
-  <h2 class="section__title">$ ai.plan("tu-idea")</h2>
-  <p class="ai-planner__lead">
-    Describe en pocas palabras la aplicación que te gustaría crear y te propongo un plan de
-    acción estimado, paso a paso.
-  </p>
-
-  <form class="ai-planner__form" (submit)="$event.preventDefault(); generatePlan(ideaInput)">
-    <textarea
-      #ideaInput
-      class="ai-planner__input"
-      rows="3"
-      placeholder="Ej: una app para llevar el control de gastos compartidos entre amigos"
-    ></textarea>
-    <button type="submit" class="btn btn--primary" [disabled]="isGenerating()">
-      {{ isGenerating() ? 'Generando…' : 'Generar plan' }}
-    </button>
-  </form>
-
-  @if (plan(); as result) {
-    <div class="ai-planner__result">
-      <p class="ai-planner__total">
-        <span class="ai-planner__total-label">Tiempo estimado total:</span>{{ result.totalTime }}
-      </p>
-      <table class="ai-planner__table">
-        <thead>
-          <tr><th>Paso</th><th>Descripción</th><th>Tiempo</th></tr>
-        </thead>
-        <tbody>
-          @for (row of result.steps; track row.step) {
-            <tr>
-              <td>{{ row.step }}</td>
-              <td>{{ row.description }}</td>
-              <td>{{ row.time }}</td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
-  }
-
-  <p class="ai-planner__note">
-    * Estimación referencial generada localmente — aún no está conectada a una IA real.
-  </p>
-</section>
+<app-ai-planner
+  [translations]="t().planner">
+</app-ai-planner>
 
 <section id="contacto" class="contact reveal">
-  <p class="section__eyebrow">// contacto</p>
-  <h2 class="section__title">$ contactar --diego</h2>
-  <p class="contact__lead">¿Buscas un desarrollador Full Stack con visión de gestión y datos? Hablemos.</p>
+  <p class="section__eyebrow">{{ t().contact.eyebrow }}</p>
+  <h2 class="section__title">{{ t().contact.title }}</h2>
+  <p class="contact__lead">{{ t().contact.lead }}</p>
 
   <div class="contact__links">
     <a href="mailto:diego.munoz02@outlook.com" class="contact__item">
@@ -199,13 +150,13 @@
 </section>
 
 <section id="proyectos" class="projects reveal">
-  <p class="section__eyebrow">// proyectos</p>
-  <h2 class="section__title">$ ls proyectos/</h2>
+  <p class="section__eyebrow">{{ t().projects.eyebrow }}</p>
+  <h2 class="section__title">{{ t().projects.title }}</h2>
   <div class="projects__empty">
-    <p>Esta sección está en construcción — muy pronto vas a poder ver acá tus proyectos destacados.</p>
+    <p>{{ t().projects.text }}</p>
   </div>
 </section>
 
 <footer class="footer">
-  <p>© 2026 Diego Muñoz González — hecho con Angular</p>
+  <p>{{ t().footer.text }}</p>
 </footer>

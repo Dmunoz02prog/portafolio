@@ -1,6 +1,8 @@
 /* You can add global styles to this file, and also import other style files */
-/* ============ Tokens ============ */
-:root {
+
+/* ============ Tema oscuro (default) ============ */
+:root,
+:root[data-theme='dark'] {
   --color-bg: #0b1220;
   --color-bg-elevated: #121a2b;
   --color-bg-elevated-2: #172034;
@@ -10,6 +12,8 @@
   --color-accent: #5eead4;
   --color-accent-soft: rgba(94, 234, 212, 0.12);
   --color-accent-2: #f5a623;
+  --ambient-1: rgba(94, 234, 212, 0.2);
+  --ambient-2: rgba(245, 166, 35, 0.16);
 
   --font-display: 'Space Grotesk', 'Inter', sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
@@ -19,17 +23,112 @@
   --max-width: 1080px;
 }
 
+/* ============ Tema claro ============ */
+:root[data-theme='light'] {
+  --color-bg: #f5f7fb;
+  --color-bg-elevated: #ffffff;
+  --color-bg-elevated-2: #eef1f7;
+  --color-border: #dbe1ec;
+  --color-text: #101828;
+  --color-text-muted: #5b6577;
+  --color-accent: #0f9d8e;
+  --color-accent-soft: rgba(15, 157, 142, 0.1);
+  --color-accent-2: #b8690f;
+  --ambient-1: rgba(15, 157, 142, 0.12);
+  --ambient-2: rgba(184, 105, 15, 0.1);
+}
+
 /* ============ Reset & base ============ */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  min-height: 100vh;
   color: var(--color-text);
   font-family: var(--font-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(640px circle at 20% 20%, var(--ambient-1), transparent 60%),
+    radial-gradient(640px circle at 80% 75%, var(--ambient-2), transparent 60%);
+  background-repeat: no-repeat;
+  animation: ambientShift 24s ease-in-out infinite alternate;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@keyframes ambientShift {
+  from { background-position: 20% 20%, 80% 75%; }
+  to   { background-position: 30% 30%, 70% 65%; }
+}
+
+/* ============ Clases compartidas entre componentes ============ */
+/* Movidas desde app.css: cualquier componente (App, AiPlanner, y los que
+   vengan después) puede usarlas, porque este archivo no está encapsulado
+   por Angular. */
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; }
+
+section, header.hero {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 62px 32px;
+  scroll-margin-top: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.section__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-accent);
+  margin: 0 0 12px;
+}
+
+.section__title {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 600;
+  margin-bottom: 40px;
+  color: var(--color-text);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.btn {
+  padding: 12px 22px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+}
+.btn--primary { background: var(--color-accent); color: #06231f; }
+.btn--primary:hover { transform: translateY(-2px); }
+.btn--ghost { border: 1px solid var(--color-border); color: var(--color-text); background: transparent; }
+.btn--ghost:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.btn--secondary { background: var(--color-accent-2); color: #0b1220; }
+.btn--secondary:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(245, 166, 35, 0.2); }
+.btn:disabled { opacity: 0.6; cursor: default; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
 
 @import 'tailwindcss';

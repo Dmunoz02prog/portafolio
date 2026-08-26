@@ -4,11 +4,11 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; }
 
 section, header.hero {
   /* Reducimos el ancho máximo para que el texto no quede tan estirado al estar centrado */
-  max-width: 720px; 
+  max-width: 720px;
   margin: 0 auto;
   padding: 62px 32px;
   scroll-margin-top: 80px;
-  
+
   /* Agregamos Flexbox para centrar todo */
   display: flex;
   flex-direction: column;
@@ -30,45 +30,6 @@ section, header.hero {
   color: var(--color-text);
 }
 
-/* ============ Ambient animated background ============ */
-.ambient-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-.ambient-bg::before,
-.ambient-bg::after {
-  content: '';
-  position: absolute;
-  width: 480px;
-  height: 480px;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.22;
-}
-.ambient-bg::before {
-  top: -140px;
-  left: -100px;
-  background: var(--color-accent);
-  animation: drift1 22s ease-in-out infinite alternate;
-}
-.ambient-bg::after {
-  bottom: -160px;
-  right: -100px;
-  background: var(--color-accent-2);
-  animation: drift2 26s ease-in-out infinite alternate;
-}
-@keyframes drift1 {
-  from { transform: translate(0, 0) scale(1); }
-  to { transform: translate(120px, 90px) scale(1.15); }
-}
-@keyframes drift2 {
-  from { transform: translate(0, 0) scale(1); }
-  to { transform: translate(-110px, -70px) scale(1.2); }
-}
-
 /* ============ Scroll reveal ============ */
 .reveal {
   opacity: 0;
@@ -88,10 +49,16 @@ section, header.hero {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
   padding: 18px 32px;
   background: rgba(11, 18, 32, 0.75);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+:root[data-theme='light'] .navbar {
+  background: rgba(245, 247, 251, 0.75);
 }
 
 .navbar__brand {
@@ -117,6 +84,54 @@ section, header.hero {
   color: var(--color-accent) !important;
 }
 .navbar__cta:hover { background: var(--color-accent-soft); }
+
+/* ============ Theme & language controls ============ */
+.navbar__controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lang-toggle {
+  display: flex;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+.lang-toggle__btn {
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.lang-toggle__btn.is-active {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+.lang-toggle__btn:hover:not(.is-active) { color: var(--color-text); }
+
+.theme-toggle {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.95rem;
+  line-height: 1;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.theme-toggle:hover { border-color: var(--color-accent); transform: translateY(-1px); }
 
 .nav-toggle,
 .nav-toggle__label { display: none; }
@@ -190,11 +205,11 @@ header.hero {
   margin: 14px auto 0;
 }
 
-.hero__actions { 
-  display: flex; 
-  gap: 16px; 
-  justify-content: center; 
-  margin-top: 20px; 
+.hero__actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 20px;
   flex-wrap: wrap; /* Permite que los botones bajen de línea en móviles */
 }
 
@@ -212,11 +227,11 @@ header.hero {
 .btn--primary:hover { transform: translateY(-2px); }
 .btn--ghost { border: 1px solid var(--color-border); color: var(--color-text); background: transparent; }
 .btn--ghost:hover { border-color: var(--color-accent); color: var(--color-accent); }
-.btn--secondary { 
-  background: var(--color-accent-2); 
+.btn--secondary {
+  background: var(--color-accent-2);
   color: #0b1220; /* Color de texto oscuro para que se lea bien sobre el naranja */
 }
-.btn--secondary:hover { 
+.btn--secondary:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(245, 166, 35, 0.2); /* Sombra naranja suave */
 }
@@ -258,6 +273,7 @@ header.hero {
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   padding: 24px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 .skills__group h3 {
   font-size: 0.95rem;
@@ -266,10 +282,10 @@ header.hero {
   margin-bottom: 16px;
 }
 
-.tag-list { 
-  display: flex; 
-  flex-wrap: wrap; 
-  gap: 10px; 
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   justify-content: center; /* Centra las etiquetas horizontalmente */
 }
 .tag-list li {
@@ -353,13 +369,14 @@ header.hero {
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: 0.95rem;
+  transition: background-color 0.3s ease, border-color 0.15s ease;
 }
-.ai-planner__input:focus { 
-  outline: none; 
-  border-color: var(--color-accent); 
+.ai-planner__input:focus {
+  outline: none;
+  border-color: var(--color-accent);
 }
-.ai-planner__form .btn { 
-  align-self: center; 
+.ai-planner__form .btn {
+  align-self: center;
 }
 
 .ai-planner__result { margin-top: 40px; }
@@ -373,6 +390,7 @@ header.hero {
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   overflow: hidden;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 .ai-planner__table th, .ai-planner__table td {
   text-align: left;
@@ -444,7 +462,7 @@ header.hero {
     background: var(--color-bg-elevated);
     border-bottom: 1px solid var(--color-border);
     padding: 16px 32px;
-    
+
     /* === CAMBIOS PARA LA ANIMACIÓN === */
     display: flex; /* Mantenemos flex para la estructura */
     opacity: 0; /* Lo hacemos 100% transparente */
@@ -453,11 +471,11 @@ header.hero {
     transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
     /* ================================= */
   }
-  
+
   .navbar__links li { width: 100%; padding: 10px 0; }
 
   /* Al marcar el checkbox, activamos la vista */
-  .nav-toggle:checked ~ .navbar__links { 
+  .nav-toggle:checked ~ .navbar__links {
     opacity: 1;
     visibility: visible;
     transform: translateY(0); /* Vuelve a su posición original */
@@ -471,9 +489,9 @@ header.hero {
     width: 24px;
     cursor: pointer;
     /* Agregamos un z-index por precaución para que quede sobre el menú */
-    z-index: 101; 
+    z-index: 101;
   }
-  
+
   /* Animación opcional para el ícono de hamburguesa */
   .nav-toggle__label span {
     height: 2px;
@@ -495,9 +513,7 @@ header.hero {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   .hero__cursor { animation: none; }
-  .ambient-bg::before, .ambient-bg::after { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
 
@@ -508,9 +524,9 @@ header.hero {
   }
 
   /* Hacemos que la tabla y el tbody sean transparentes / sin contenedor visual */
-  .ai-planner__table, 
-  .ai-planner__table tbody, 
-  .ai-planner__table tr, 
+  .ai-planner__table,
+  .ai-planner__table tbody,
+  .ai-planner__table tr,
   .ai-planner__table td {
     display: block;
     width: 100%;
