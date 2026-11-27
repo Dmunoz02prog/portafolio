@@ -5,6 +5,10 @@ export interface PlanStep {
 }
 
 export interface Plan {
+  title: string;
+  summary: string;
+  complexity: string;
   totalTime: string;
+  technologies: string[];
   steps: PlanStep[];
 }

@@ -4,37 +4,42 @@
   <p class="ai-planner__lead">{{ translations.lead }}</p>
 
   <form class="ai-planner__form" (submit)="$event.preventDefault(); generatePlan(ideaInput)">
-    <textarea
-      #ideaInput
-      class="ai-planner__input"
-      rows="3"
-      [placeholder]="translations.placeholder"
-    ></textarea>
+    <textarea #ideaInput class="ai-planner__input" rows="3" [placeholder]="translations.placeholder"></textarea>
     <button type="submit" class="btn btn--primary" [disabled]="isGenerating()">
       {{ isGenerating() ? translations.buttonLoading : translations.button }}
     </button>
   </form>
 
+  @if (errorMessage()) {
+  <div class="planner-error" role="alert">
+    {{ errorMessage() }}
+  </div>
+  }
+
   @if (plan(); as result) {
-    <div class="ai-planner__result">
-      <p class="ai-planner__total">
-        <span class="ai-planner__total-label">{{ translations.totalLabel }}</span>{{ result.totalTime }}
-      </p>
-      <table class="ai-planner__table">
-        <thead>
-          <tr><th>{{ translations.colStep }}</th><th>{{ translations.colDesc }}</th><th>{{ translations.colTime }}</th></tr>
-        </thead>
-        <tbody>
-          @for (row of result.steps; track row.step) {
-            <tr>
-              <td>{{ row.step }}</td>
-              <td>{{ row.description }}</td>
-              <td>{{ row.time }}</td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+  <div class="ai-planner__result">
+    <p class="ai-planner__total">
+      <span class="ai-planner__total-label">{{ translations.totalLabel }}</span>{{ result.totalTime }}
+    </p>
+    <table class="ai-planner__table">
+      <thead>
+        <tr>
+          <th>{{ translations.colStep }}</th>
+          <th>{{ translations.colDesc }}</th>
+          <th>{{ translations.colTime }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of result.steps; track row.step) {
+        <tr>
+          <td>{{ row.step }}</td>
+          <td>{{ row.description }}</td>
+          <td>{{ row.time }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
   }
 
   <p class="ai-planner__note">{{ translations.note }}</p>

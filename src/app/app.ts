@@ -9,7 +9,8 @@ const TRANSLATIONS: Record<Lang, any> = {
   es: {
     nav: {
       inicio: 'Inicio', sobreMi: 'Sobre mí', tecnologias: 'Tecnologías', experiencia: 'Experiencia',
-      planificaIa: 'Planifica IA', contacto: 'Contacto', proyectos: 'Proyectos',
+      planificaIa: 'Planifica IA', contacto: 'Contacto', 
+      // proyectos: 'Proyectos',
       toLight: 'Cambiar a modo claro', toDark: 'Cambiar a modo oscuro',
     },
     hero: {
@@ -55,10 +56,10 @@ const TRANSLATIONS: Record<Lang, any> = {
       eyebrow: '// contacto', title: '$ contactar --diego',
       lead: '¿Buscas un desarrollador Full Stack con visión de gestión y datos? Hablemos.',
     },
-    projects: {
-      eyebrow: '// proyectos', title: '$ ls proyectos/',
-      text: 'Esta sección está en construcción — muy pronto vas a poder ver acá tus proyectos destacados.',
-    },
+    // projects: {
+    //   eyebrow: '// proyectos', title: '$ ls proyectos/',
+    //   text: 'Esta sección está en construcción — muy pronto vas a poder ver acá tus proyectos destacados.',
+    // },
     footer: { text: '© 2026 Diego Muñoz González — hecho con Angular' },
   },
   en: {

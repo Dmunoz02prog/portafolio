@@ -1,5 +1,6 @@
 import { Component, Input, signal } from '@angular/core';
 import { Plan, PlanStep } from '../../models/ai-planner.model';
+import { AiPlannerService } from '../../services/ai-planner.service';
 
 @Component({
   selector: 'app-ai-planner',
@@ -7,39 +8,40 @@ import { Plan, PlanStep } from '../../models/ai-planner.model';
   styleUrl: './ai-planner.css',
 })
 export class AiPlannerComponent {
+
   @Input() translations!: any;
 
   isGenerating = signal(false);
   plan = signal<Plan | null>(null);
+  errorMessage = signal<string | null>(null);
+
+  constructor(private aiPlannerService: AiPlannerService) { }
 
   generatePlan(textarea: HTMLTextAreaElement): void {
     const idea = textarea.value.trim();
+
     if (!idea || this.isGenerating()) {
       return;
     }
 
     this.isGenerating.set(true);
+    this.errorMessage.set(null);
     this.plan.set(null);
 
-    setTimeout(() => {
-      this.plan.set(this.buildMockPlan(idea));
-      this.isGenerating.set(false);
-    }, 1000);
-  }
+    this.aiPlannerService.generatePlan(idea).subscribe({
+      next: (response) => {
+        this.plan.set(response);
+        this.isGenerating.set(false);
+      },
+      error: (error) => {
+        console.error('Error al generar el plan:', error);
 
-  private buildMockPlan(idea: string): Plan {
-    const tr = this.translations;
-    const complexity = Math.min(Math.max(Math.round(idea.length / 40), 1), 4);
+        this.errorMessage.set(
+          'No fue posible generar el plan. Inténtalo nuevamente.'
+        );
 
-    const steps: PlanStep[] = [
-      { step: tr.steps.discovery, description: tr.steps.discoveryDesc, time: `${complexity} ${tr.days}` },
-      { step: tr.steps.design, description: tr.steps.designDesc, time: `${complexity + 1} ${tr.days}` },
-      { step: tr.steps.backend, description: tr.steps.backendDesc, time: `${complexity * 2} ${tr.weeks}` },
-      { step: tr.steps.frontend, description: tr.steps.frontendDesc, time: `${complexity * 2} ${tr.weeks}` },
-      { step: tr.steps.qa, description: tr.steps.qaDesc, time: `${complexity} ${tr.weeks}` },
-    ];
-
-    const totalWeeks = complexity * 5 + 1;
-    return { totalTime: `${totalWeeks} ${tr.totalSuffix}`, steps };
+        this.isGenerating.set(false);
+      }
+    });
   }
 }
