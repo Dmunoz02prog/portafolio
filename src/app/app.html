@@ -3,8 +3,22 @@
 
   <div class="navbar__controls">
     <div class="lang-toggle" role="group" aria-label="Selector de idioma / Language selector">
-      <button type="button" class="lang-toggle__btn" [class.is-active]="lang() === 'es'" (click)="setLang('es')">ES</button>
-      <button type="button" class="lang-toggle__btn" [class.is-active]="lang() === 'en'" (click)="setLang('en')">EN</button>
+      <button
+        type="button"
+        class="lang-toggle__btn"
+        [class.is-active]="lang() === 'es'"
+        (click)="setLang('es')"
+      >
+        ES
+      </button>
+      <button
+        type="button"
+        class="lang-toggle__btn"
+        [class.is-active]="lang() === 'en'"
+        (click)="setLang('en')"
+      >
+        EN
+      </button>
     </div>
 
     <button
@@ -24,12 +38,24 @@
   </label>
 
   <ul class="navbar__links">
-    <li><a href="#inicio">{{ t().nav.inicio }}</a></li>
-    <li><a href="#sobre-mi">{{ t().nav.sobreMi }}</a></li>
-    <li><a href="#tecnologias">{{ t().nav.tecnologias }}</a></li>
-    <li><a href="#experiencia">{{ t().nav.experiencia }}</a></li>
-    <li><a href="#planifica-ia">{{ t().nav.planificaIa }}</a></li>
-    <li><a href="#contacto" class="navbar__cta">{{ t().nav.contacto }}</a></li>
+    <li>
+      <a href="#inicio">{{ t().nav.inicio }}</a>
+    </li>
+    <li>
+      <a href="#sobre-mi">{{ t().nav.sobreMi }}</a>
+    </li>
+    <li>
+      <a href="#tecnologias">{{ t().nav.tecnologias }}</a>
+    </li>
+    <li>
+      <a href="#experiencia">{{ t().nav.experiencia }}</a>
+    </li>
+    <li>
+      <a href="#planifica-ia">{{ t().nav.planificaIa }}</a>
+    </li>
+    <li>
+      <a href="#contacto" class="navbar__cta">{{ t().nav.contacto }}</a>
+    </li>
     <!-- <li><a href="#proyectos">{{ t().nav.proyectos }}</a></li> -->
   </ul>
 </nav>
@@ -42,7 +68,9 @@
     </div>
   </div>
 
-  <p class="hero__prompt"><span class="hero__prompt-sign">$</span> whoami<span class="hero__cursor">▍</span></p>
+  <p class="hero__prompt">
+    <span class="hero__prompt-sign">$</span> whoami<span class="hero__cursor">▍</span>
+  </p>
   <h1 class="hero__name">Diego Muñoz González</h1>
   <p class="hero__role">{{ t().hero.role }}</p>
   <p class="hero__tagline">{{ t().hero.tagline }}</p>
@@ -51,7 +79,13 @@
 
   <div class="hero__actions">
     <a href="#contacto" class="btn btn--primary">{{ t().hero.ctaContact }}</a>
-    <a href="/assets/cv-diego-munoz.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">{{ t().hero.ctaCv }}</a>
+    <a
+      href="/assets/cv-diego-munoz.pdf"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn--secondary"
+      >{{ t().hero.ctaCv }}</a
+    >
     <a href="#experiencia" class="btn btn--ghost">{{ t().hero.ctaExperience }}</a>
   </div>
 
@@ -113,23 +147,48 @@
         <span class="commit__hash">a1c9f02</span>
         <span class="commit__date">{{ t().experience.workmateDate }}</span>
       </div>
-      <h3 class="commit__title">{{ t().experience.workmateRole }} <span class="commit__company">{{ t().experience.workmateCompany }}</span></h3>
+
+      <h3 class="commit__title">
+        {{ t().experience.workmateRole }}
+        <a
+          class="commit__company"
+          href="https://www.workmate.cl"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visitar sitio web de Workmate"
+        >
+          {{ t().experience.workmateCompany }}
+        </a>
+      </h3>
+
       <p class="commit__desc">{{ t().experience.workmateDesc }}</p>
     </li>
+
     <li class="commit">
       <div class="commit__meta">
         <span class="commit__hash">7e3b881</span>
         <span class="commit__date">{{ t().experience.deepcodeDate }}</span>
       </div>
-      <h3 class="commit__title">{{ t().experience.deepcodeRole }} <span class="commit__company">{{ t().experience.deepcodeCompany }}</span></h3>
+
+      <h3 class="commit__title">
+        {{ t().experience.deepcodeRole }}
+        <a
+          class="commit__company"
+          href="https://www.deepcode.cl"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visitar sitio web de DeepCode"
+        >
+          {{ t().experience.deepcodeCompany }}
+        </a>
+      </h3>
+
       <p class="commit__desc">{{ t().experience.deepcodeDesc }}</p>
     </li>
   </ol>
 </section>
 
-<app-ai-planner
-  [translations]="t().planner">
-</app-ai-planner>
+<app-ai-planner [translations]="t().planner"> </app-ai-planner>
 
 <section id="contacto" class="contact reveal">
   <p class="section__eyebrow">{{ t().contact.eyebrow }}</p>
@@ -143,7 +202,12 @@
     <a href="tel:+56940659301" class="contact__item">
       <span class="contact__icon">☎</span> +56 9 4065 9301
     </a>
-    <a href="https://www.linkedin.com/in/diego-muñoz-9642352b0" target="_blank" rel="noopener" class="contact__item">
+    <a
+      href="https://www.linkedin.com/in/diego-muñoz-9642352b0"
+      target="_blank"
+      rel="noopener"
+      class="contact__item"
+    >
       <span class="contact__icon">in</span> LinkedIn
     </a>
   </div>
