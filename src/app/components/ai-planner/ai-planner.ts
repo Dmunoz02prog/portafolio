@@ -37,7 +37,7 @@ export class AiPlannerComponent {
         console.error('Error al generar el plan:', error);
 
         this.errorMessage.set(
-          'No fue posible generar el plan. Inténtalo nuevamente.'
+          'No fue posible generar el plan. Inténtalo nuevamente dentro de 5 minutos.'
         );
 
         this.isGenerating.set(false);
